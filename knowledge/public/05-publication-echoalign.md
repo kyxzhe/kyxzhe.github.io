@@ -2,7 +2,7 @@
 title: EchoAlign publication
 visibility: public
 status: current
-last_verified: 2026-07-13
+last_verified: 2026-12-18
 topics: [EchoAlign, publication, noisy labels, generative models, sample selection]
 ---
 
@@ -12,9 +12,8 @@ topics: [EchoAlign, publication, noisy labels, generative models, sample selecti
 
 - Authors: Yuxiang Zheng, Zhongyi Han, and Yilong Yin.
 - Journal: Frontiers of Computer Science.
-- Year: 2026.
+- Published online: 24 October 2026. Volume 20, issue 12, article 2012386.
 - DOI: https://doi.org/10.1007/s11704-026-51604-z
-- Preprint: https://arxiv.org/abs/2405.12969
 - Code: https://github.com/kyxzhe/EchoAlign
 
 The 2024 arXiv version used the earlier title "Can We Treat Noisy Labels as Accurate?" and listed additional contributors. When discussing the journal publication, use the 2026 title and three-author journal record. When discussing the historical preprint, it is acceptable to mention the earlier title and author list.

@@ -23,8 +23,8 @@ topics: [timeline, milestones, news]
 - **June 2025:** Combined University of Sydney degrees formally completed.
 - **August 2025:** Received the University Medal.
 - **September 2025-Present:** PhD candidate at UTS in the Behavioural Data Science Lab.
-- **2026:** EchoAlign accepted/published in Frontiers of Computer Science under its journal title.
 - **27 September 2026:** Submitted the arXiv preprint "Reading Too Much into Context: Passive Exposure Can Steer LLM Decisions" with Lin Tian and Marian-Andrei Rizoiu. Source: https://arxiv.org/abs/2609.33065 (verified 2026-09-30).
+- **24 October 2026:** EchoAlign was published online in Frontiers of Computer Science. Source: https://doi.org/10.1007/s11704-026-51604-z
 - **December 2026:** "Reading Too Much into Context: Passive Exposure Can Steer LLM Decisions" was accepted at ICLR 2027. Website news entry dated 18 December 2026: https://kyxzhe.github.io/news/iclr-2027-passive-exposure/
 
 Use year or month precision as written above. Do not invent exact dates for events where the sources conflict or provide only partial dates.

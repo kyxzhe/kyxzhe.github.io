@@ -2,7 +2,7 @@
 title: Research projects
 visibility: public
 status: current
-last_verified: 2026-07-13
+last_verified: 2026-12-18
 topics: [projects, noisy labels, partial labels, continual learning, PyTorch]
 ---
 
@@ -15,7 +15,7 @@ Kevin led an end-to-end research project on learning with noisy labels. The proj
 Kevin's documented work included problem formulation, mathematical analysis, method design, PyTorch implementation, and experimental evaluation. Detailed scientific claims belong in the dedicated EchoAlign document.
 
 - Code: https://github.com/kyxzhe/EchoAlign
-- Paper: https://arxiv.org/abs/2405.12969
+- Paper: https://doi.org/10.1007/s11704-026-51604-z
 
 ## Bayesian transition partial-label learning
 

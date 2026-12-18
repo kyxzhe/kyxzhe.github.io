@@ -1,6 +1,7 @@
 export type PublicationCategory = "Research" | "Publication" | "Safety" | "Milestone" | "Release";
 
 export type PublicationResourceType =
+  | "journal"
   | "preprint"
   | "code"
   | "dataset"
@@ -58,12 +59,13 @@ export const publications: Publication[] = [
     id: "echoalign",
     title: "EchoAlign: Bridging Generative and Discriminative Learning under Noisy Labels",
     category: "Research",
-    date: "2026-03-17",
+    date: '2026-10-24',
+    dateModified: '2026-12-18',
     venue: "Frontiers of Computer Science",
     summary:
       "EchoAlign learns from noisy labels by editing images with controllable generators and selecting clean originals via feature similarity, greatly improving robustness to instance-dependent noise.",
     topics: ["Robust ML", "Noisy Labels", "Generative Models"],
-    tags: ["Preprint", "Code Available"],
+    tags: ['Published', 'Code Available'],
     cover: '/artwork/echoalign.webp',
     authors: [
       "Yuxiang Zheng",
@@ -72,9 +74,9 @@ export const publications: Publication[] = [
     ],
     resources: [
       {
-        type: "preprint",
-        label: "arXiv · 2405.12969",
-        url: "https://arxiv.org/abs/2405.12969",
+        type: 'journal',
+        label: 'Journal article',
+        url: 'https://doi.org/10.1007/s11704-026-51604-z',
       },
       {
         type: "code",
@@ -82,6 +84,7 @@ export const publications: Publication[] = [
         url: "https://github.com/kyxzhe/EchoAlign",
       },
     ],
-    link: "https://arxiv.org/abs/2405.12969",
+    link: 'https://doi.org/10.1007/s11704-026-51604-z',
+    status: 'Published',
   },
 ];

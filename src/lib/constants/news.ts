@@ -104,8 +104,8 @@ export const newsItems: NewsItem[] = [
       'We’ve shared “Can We Treat Noisy Labels as Accurate?” on arXiv. In EchoAlign, we ask what happens if we edit an image to match its label instead of changing the label.',
     topics: ["Noisy Labels", "Preprint", "Robust ML"],
     cover: '/artwork/echoalign.webp',
-    link: "https://arxiv.org/abs/2405.12969",
-    linkLabel: "Read preprint",
+    link: 'https://doi.org/10.1007/s11704-026-51604-z',
+    linkLabel: 'Read journal article',
   },
   {
     id: "graduation",
