@@ -12,7 +12,6 @@ topics: [publication, ICLR 2027, preprint, LLMs, passive exposure, decision-maki
 
 - Authors: Yuxiang Zheng, Lin Tian, and Marian-Andrei Rizoiu.
 - Status: Accepted at the International Conference on Learning Representations (ICLR 2027).
-- OpenReview: https://openreview.net/forum?id=LVlH4QhFVe
 - First submitted to arXiv on 27 September 2026: https://arxiv.org/abs/2609.33065
 
 ## Research summary

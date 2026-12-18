@@ -1,7 +1,6 @@
 export type PublicationCategory = "Research" | "Publication" | "Safety" | "Milestone" | "Release";
 
 export type PublicationResourceType =
-  | "openreview"
   | "preprint"
   | "code"
   | "dataset"
@@ -47,17 +46,12 @@ export const publications: Publication[] = [
     authors: ['Yuxiang Zheng', 'Lin Tian', 'Marian-Andrei Rizoiu'],
     resources: [
       {
-        type: 'openreview',
-        label: 'OpenReview',
-        url: 'https://openreview.net/forum?id=LVlH4QhFVe',
-      },
-      {
         type: 'preprint',
         label: 'arXiv · 2609.33065',
         url: 'https://arxiv.org/abs/2609.33065',
       },
     ],
-    link: 'https://openreview.net/forum?id=LVlH4QhFVe',
+    link: 'https://arxiv.org/abs/2609.33065',
     status: 'Accepted',
   },
   {

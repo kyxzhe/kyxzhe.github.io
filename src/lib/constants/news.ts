@@ -27,23 +27,23 @@ export function formatNewsCategoryLabel(category: NewsCategory | "All" | string)
 export const newsItems: NewsItem[] = [
   {
     id: 'iclr-2027-passive-exposure',
-    title: 'We\'re going to ICLR 2027! 🎉',
+    title: 'Our paper was accepted at ICLR 2027',
     category: 'RESEARCH',
     date: '2026-12-18',
     summary:
-      'Excited to share that our paper Reading Too Much into Context: Passive Exposure Can Steer LLM Decisions has been accepted at ICLR 2027! Huge thanks to my co-authors Lin Tian and Marian-Andrei Rizoiu for making this happen. See you in San Francisco!',
+      'Happy to share that our paper “Reading Too Much into Context” has been accepted at ICLR 2027. Many thanks to my co-authors Lin Tian and Marian-Andrei Rizoiu. See you in San Francisco!',
     topics: ['LLMs', 'Decision-Making', 'AI Safety', 'ICLR 2027'],
     cover: '/artwork/passive-exposure.webp',
-    link: 'https://openreview.net/forum?id=LVlH4QhFVe',
-    linkLabel: 'View on OpenReview',
+    link: 'https://arxiv.org/abs/2609.33065',
+    linkLabel: 'Read paper',
   },
   {
     id: 'preprint-passive-exposure',
-    title: 'Preprint: Reading Too Much into Context',
+    title: 'New preprint on LLM decision-making',
     category: 'RESEARCH',
     date: '2026-09-27',
     summary:
-      'Our new arXiv preprint with Lin Tian and Marian-Andrei Rizoiu examines how passive exposure to external content can steer LLM decisions, including compliance with user requirements and judgements of false claims.',
+      'Can reading a few opinions change an LLM’s decision, even when they offer no reason to reconsider? Lin Tian, Marian-Andrei Rizoiu and I explore this question in our new preprint, “Reading Too Much into Context”.',
     topics: ['LLMs', 'Decision-Making', 'AI Safety', 'Preprint'],
     cover: '/artwork/passive-exposure.webp',
     link: 'https://arxiv.org/abs/2609.33065',
@@ -51,11 +51,11 @@ export const newsItems: NewsItem[] = [
   },
   {
     id: "phd-start",
-    title: "Started PhD at UTS Behavioural Data Science Lab",
+    title: 'Started my PhD at UTS',
     category: "MILESTONE",
     date: "2025-09-01",
     summary:
-      "Joined Marian-Andrei Rizoiu’s Behavioural Data Science Lab at UTS to study information diffusion and robust machine learning on social platforms.",
+      'I’ve started my PhD at the University of Technology Sydney, working with Marian-Andrei Rizoiu in the Behavioural Data Science Lab. I’ll be studying how information spreads online.',
     topics: ["Robust ML", "Information Diffusion"],
     cover: '/artwork/phd-start.webp',
     link: "https://www.behavioral-ds.science/authors/kevin-zheng/",
@@ -63,21 +63,21 @@ export const newsItems: NewsItem[] = [
   },
   {
     id: "medal",
-    title: "University Medal · University of Sydney",
+    title: 'Received the University Medal',
     category: "AWARD",
     date: "2025-08-20",
     summary:
-      "Received the University Medal from the University of Sydney for my honours thesis on learning with noisy labels.",
+      'I’m honoured to have received the University Medal in Advanced Computing from the University of Sydney. My Honours research focused on learning from noisy labels.',
     topics: ["Awards", "Noisy Labels"],
     cover: '/artwork/university-medal.webp',
   },
   {
     id: "aws-cert",
-    title: "AWS Certified Machine Learning – Specialty",
+    title: 'Earned my AWS Machine Learning certification',
     category: "AWARD",
     date: "2025-01-05",
     summary:
-      "Passed the AWS Certified Machine Learning – Specialty exam, validating production-ready ML practice for large-scale systems.",
+      'I passed the AWS Certified Machine Learning – Specialty exam, which covers building, training and deploying machine learning models on AWS.',
     topics: ["MLOps", "Certification"],
     cover: '/artwork/certification.webp',
     link: "https://www.credly.com/badges/b324db7a-0cb4-41b9-b3a7-a3275dde8f6b/public_url",
@@ -85,11 +85,11 @@ export const newsItems: NewsItem[] = [
   },
   {
     id: "teaching-guest-lecture",
-    title: "Guest lecture for COMP5328: Advanced Machine Learning",
+    title: 'Guest lecture on large language models',
     category: "TEACHING",
     date: "2024-10-25",
     summary:
-      "Delivered a guest lecture on large language models and the GPT architecture for a postgraduate machine learning course at the University of Sydney.",
+      'I gave a guest lecture for COMP5328 at the University of Sydney. We explored how GPT works and what happens as these models get larger.',
     topics: ["Teaching", "LLMs"],
     cover: '/artwork/guest-lecture.webp',
     link: "https://docs.google.com/presentation/d/1dVlNKH4T4I7cRENnod2oLhxw31iyObg0/edit?usp=sharing&ouid=108745846433296526416&rtpof=true&sd=true",
@@ -97,11 +97,11 @@ export const newsItems: NewsItem[] = [
   },
   {
     id: "preprint-noisy-labels",
-    title: "Preprint: “Can We Treat Noisy Labels as Accurate?”",
+    title: 'New preprint on learning with noisy labels',
     category: "RESEARCH",
     date: "2024-05-21",
     summary:
-      "Posted the EchoAlign preprint “Can We Treat Noisy Labels as Accurate?” on arXiv, proposing to treat noisy labels as accurate by editing inputs instead of relabeling them.",
+      'We’ve shared “Can We Treat Noisy Labels as Accurate?” on arXiv. In EchoAlign, we ask what happens if we edit an image to match its label instead of changing the label.',
     topics: ["Noisy Labels", "Preprint", "Robust ML"],
     cover: '/artwork/echoalign.webp',
     link: "https://arxiv.org/abs/2405.12969",
@@ -109,31 +109,31 @@ export const newsItems: NewsItem[] = [
   },
   {
     id: "graduation",
-    title: "Graduated First Class Honours & Dalyell Scholar",
+    title: 'Finished my Honours research',
     category: "MILESTONE",
     date: "2024-10-03",
     summary:
-      "Completed a combined Bachelor of Advanced Computing (Honours, Computational Data Science) and Bachelor of Science (Mathematics) at the University of Sydney and received the University Medal.",
+      'I’ve wrapped up my Honours research in Computational Data Science at the University of Sydney. My thesis explored how to train models when some of the labels in the training data are wrong.',
     topics: ["Education", "Honours"],
     cover: '/artwork/graduation.webp',
   },
   {
     id: "teaching-started-comp5328",
-    title: "Started as Casual Academic at the University of Sydney",
+    title: 'Started teaching at the University of Sydney',
     category: "TEACHING",
     date: "2024-06-20",
     summary:
-      "Started work as a Casual Academic in the School of Computer Science at the University of Sydney, teaching and supporting assessment for undergraduate and postgraduate computing units.",
+      'I’ve joined the School of Computer Science as a casual academic. I’ll be teaching and marking assignments for undergraduate and postgraduate computing courses.',
     topics: ["Teaching", "Career"],
     cover: '/artwork/teaching-start.webp',
   },
   {
     id: "joined-trustworthy-ml-lab",
-    title: "Joined Trustworthy Machine Learning Lab",
+    title: 'Joined the Trustworthy Machine Learning Lab',
     category: "RESEARCH",
     date: "2022-05-12",
     summary:
-      "Joined the Trustworthy Machine Learning Lab at the University of Sydney as a research assistant, working on noisy-label and semi-supervised learning.",
+      'I’ve joined the Trustworthy Machine Learning Lab at the University of Sydney as a research assistant. I’ll be working on noisy labels and semi-supervised learning.',
     topics: ["Research", "Noisy Labels", "Robust ML"],
     cover: '/artwork/research-lab.webp',
   },
