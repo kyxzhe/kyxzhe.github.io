@@ -1,8 +1,8 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useState } from "react";
 import Link from "next/link";
-import { Mail, Phone, MapPin, CalendarDays, X } from "lucide-react";
+import { Mail, Phone, MapPin, CalendarDays } from "lucide-react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { contactInfo } from "@/lib/constants/contact";
@@ -62,36 +62,7 @@ function GitHubMonoIcon({ className }: { className?: string }) {
 }
 
 export default function ContactPage() {
-  const [isModalOpen, setIsModalOpen] = useState(false);
-  const [showCallInfo, setShowCallInfo] = useState(false);
-  const callTriggerRef = useRef<HTMLButtonElement>(null);
-  const callCloseButtonRef = useRef<HTMLButtonElement>(null);
-
-  useEffect(() => {
-    if (!showCallInfo) return;
-
-    const callTrigger = callTriggerRef.current;
-    const previousOverflow = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
-    const focusFrame = requestAnimationFrame(() => callCloseButtonRef.current?.focus());
-    const handleKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") {
-        event.preventDefault();
-        setShowCallInfo(false);
-      } else if (event.key === "Tab") {
-        event.preventDefault();
-        callCloseButtonRef.current?.focus();
-      }
-    };
-
-    document.addEventListener("keydown", handleKeyDown);
-    return () => {
-      cancelAnimationFrame(focusFrame);
-      document.removeEventListener("keydown", handleKeyDown);
-      document.body.style.overflow = previousOverflow;
-      callTrigger?.focus();
-    };
-  }, [showCallInfo]);
+  const [booking, setBooking] = useState<"call" | "schedule" | null>(null);
 
   const directLines = [
     {
@@ -105,7 +76,7 @@ export default function ContactPage() {
       label: "Phone",
       value: "Request a call",
       hint: "I rarely answer calls. Please request and I will text first.",
-      onClick: () => setShowCallInfo(true),
+      onClick: () => setBooking("call"),
       icon: Phone,
     },
     {
@@ -170,7 +141,6 @@ export default function ContactPage() {
                   return (
                   <button
                     key={label}
-                    ref={label === "Phone" ? callTriggerRef : undefined}
                     type="button"
                     onClick={onClick}
                     className="w-full text-left font-medium hover:text-foreground transition-colors"
@@ -206,7 +176,7 @@ export default function ContactPage() {
               </ul>
               <button
                 type="button"
-                onClick={() => setIsModalOpen(true)}
+                onClick={() => setBooking("schedule")}
                 className="w-full inline-flex items-center justify-center gap-2 rounded-full border text-[15px] font-medium border-[rgba(0,0,0,0.12)] bg-white text-foreground dark:border-none dark:bg-[rgba(255,255,255,0.12)] dark:text-white py-3 transition-colors duration-150 hover:border-foreground/50"
               >
                 <CalendarDays size={16} />
@@ -252,43 +222,13 @@ export default function ContactPage() {
 
       </main>
       <Footer className="mb-4" />
-      {showCallInfo && (
-        <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 backdrop-blur-sm px-4"
-          onClick={() => setShowCallInfo(false)}
-        >
-          <div
-            className="surface-card max-w-md w-full p-6 rounded-2xl shadow-lg"
-            onClick={(e) => e.stopPropagation()}
-            role="dialog"
-            aria-modal="true"
-            aria-labelledby="call-request-title"
-            aria-describedby="call-request-description"
-          >
-            <div className="flex items-center justify-between mb-4">
-              <h3 id="call-request-title" className="text-lg font-semibold">
-                Request a call
-              </h3>
-              <button
-                ref={callCloseButtonRef}
-                type="button"
-                aria-label="Close request call dialog"
-                className="inline-flex h-11 w-11 items-center justify-center rounded-full font-medium hover:bg-[var(--accent-soft)]"
-                onClick={() => setShowCallInfo(false)}
-              >
-                <X size={18} />
-              </button>
-            </div>
-            <p id="call-request-description" className="text-[17px] text-[rgba(0,0,0,0.6)] dark:text-[rgba(255,255,255,0.8)] leading-relaxed">
-              Share your number and preferred time in the booking note. I will text first and call if it helps.
-            </p>
-          </div>
-        </div>
-      )}
       <ContactModal
-        isOpen={isModalOpen}
-        onClose={() => setIsModalOpen(false)}
+        isOpen={booking !== null}
+        onClose={() => setBooking(null)}
         startInSchedule
+        scheduleDescription={booking === "call"
+          ? "Share your number and preferred time in the booking note. I will text first and call if it helps."
+          : undefined}
       />
     </div>
   );

@@ -1,3 +1,4 @@
+import { CollectionProvider } from "@/components/CollectionState";
 import type { Metadata } from "next";
 import { defaultSeoImage, siteMetadata } from "@/lib/seo/config";
 
@@ -30,5 +31,5 @@ export const metadata: Metadata = {
 };
 
 export default function PublicationsLayout({ children }: { children: React.ReactNode }) {
-  return children;
+  return <CollectionProvider>{children}</CollectionProvider>;
 }

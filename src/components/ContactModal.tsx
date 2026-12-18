@@ -26,6 +26,7 @@ interface ContactModalProps {
   isOpen: boolean;
   onClose: () => void;
   startInSchedule?: boolean;
+  scheduleDescription?: string;
 }
 
 const GOOGLE_CALENDAR_BOOKING_URL =
@@ -47,7 +48,7 @@ const innerSwapVariants: Variants = {
   },
 };
 
-export default function ContactModal({ isOpen, onClose, startInSchedule }: ContactModalProps) {
+export default function ContactModal({ isOpen, onClose, startInSchedule, scheduleDescription }: ContactModalProps) {
   const [mode, setMode] = useState<"info" | "schedule">(startInSchedule ? "schedule" : "info");
   const dialogRef = useRef<HTMLDivElement>(null);
   const closeButtonRef = useRef<HTMLButtonElement>(null);
@@ -170,7 +171,7 @@ export default function ContactModal({ isOpen, onClose, startInSchedule }: Conta
                   >
                     {mode === "info"
                       ? "Share what you need, who is involved, and any constraints. I will outline the next steps."
-                      : "Choose a time and add a short note. I will confirm by email."}
+                      : scheduleDescription ?? "Choose a time and add a short note. I will confirm by email."}
                   </p>
                 </motion.div>
 

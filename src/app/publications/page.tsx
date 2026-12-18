@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useMemo } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { motion } from "motion/react";
@@ -17,9 +17,7 @@ import {
   serializeJsonLd,
 } from "@/lib/seo/schema";
 import { formatDisplayDate } from "@/lib/utils/date";
-
-type ViewMode = "list" | "grid";
-type SortMode = "newest" | "oldest" | "az" | "za";
+import { followCardLink, useCollection, type SortMode } from "@/components/CollectionState";
 
 const topics = Array.from(new Set(publications.flatMap((item) => item.topics))).sort();
 const years = Array.from(
@@ -125,11 +123,12 @@ const ResourceRow = ({
   );
 };
 
-const ListRow = ({ item }: { item: Publication }) => {
+const ListRow = ({ item, rememberScroll }: { item: Publication; rememberScroll: () => void }) => {
   return (
     <article className="group relative grid cursor-pointer gap-3 border-b border-[rgba(0,0,0,0.08)] py-6 font-normal transition-colors hover:border-foreground/70 dark:border-white/20 md:grid-cols-[minmax(8rem,12rem)_minmax(0,1fr)] md:gap-8 md:py-7">
       <Link
         href={publicationPath(item)}
+        onNavigate={rememberScroll}
         aria-label={`Read ${item.title}`}
         className="absolute inset-0 z-10"
       />
@@ -156,24 +155,11 @@ const ListRow = ({ item }: { item: Publication }) => {
 };
 
 export default function PublicationsPage() {
-  const [viewMode, setViewMode] = useState<ViewMode>("list");
-  const [sortMode, setSortMode] = useState<SortMode>("newest");
-  const [selectedTopics, setSelectedTopics] = useState<string[]>([]);
-  const [selectedYears, setSelectedYears] = useState<number[]>([]);
-  const [filterOpen, setFilterOpen] = useState(false);
-  const [sortOpen, setSortOpen] = useState(false);
-
-  useEffect(() => {
-    if (!filterOpen && !sortOpen) return;
-    const closePanels = (event: KeyboardEvent) => {
-      if (event.key === "Escape") {
-        setFilterOpen(false);
-        setSortOpen(false);
-      }
-    };
-    document.addEventListener("keydown", closePanels);
-    return () => document.removeEventListener("keydown", closePanels);
-  }, [filterOpen, sortOpen]);
+  const {
+    viewMode, setViewMode, sortMode, setSortMode,
+    selectedTopics, setSelectedTopics, selectedYears, setSelectedYears,
+    toolbarRef, filterOpen, sortOpen, filterCount, setPanel, closePanel, rememberScroll,
+  } = useCollection();
 
   const toggleTopic = (topic: string) => {
     setSelectedTopics((prev) =>
@@ -214,8 +200,6 @@ export default function PublicationsPage() {
     const leadItem = sortedItems[0];
     const sideRailItems = sortedItems.slice(1, 4);
     const recentItems = sortedItems.slice(4);
-    const leftColumnItems = recentItems.filter((_, index) => index % 2 === 0);
-    const rightColumnItems = recentItems.filter((_, index) => index % 2 === 1);
 
     if (!leadItem) return null;
 
@@ -229,6 +213,7 @@ export default function PublicationsPage() {
           >
             <Link
               href={publicationPath(leadItem)}
+              onNavigate={rememberScroll}
               aria-label={`Read ${leadItem.title}`}
               className="absolute inset-0 z-10"
             />
@@ -280,6 +265,7 @@ export default function PublicationsPage() {
             >
               <Link
                 href={publicationPath(leadItem)}
+                onNavigate={rememberScroll}
                 aria-label={`Read ${leadItem.title}`}
                 className="absolute inset-0 z-10"
               />
@@ -326,6 +312,7 @@ export default function PublicationsPage() {
                   >
                     <Link
                       href={publicationPath(item)}
+                      onNavigate={rememberScroll}
                       aria-label={`Read ${item.title}`}
                       className="absolute inset-0 z-10"
                     />
@@ -359,52 +346,49 @@ export default function PublicationsPage() {
           <section className="w-full self-center pt-10 md:pt-16 lg:w-[calc(100vw-84px)] lg:max-w-[1224px]">
             <div className="mb-6 flex items-center justify-between gap-4">
               <h2 className="text-[22px] md:text-[28px] tracking-[-0.03em] text-foreground dark:text-white">Recent publications</h2>
-              <p className="text-sm text-[rgba(0,0,0,0.62)] dark:text-white/68">Showing {sortedItems.length} items</p>
+              <p className="text-sm text-[rgba(0,0,0,0.62)] dark:text-white/68">Showing {recentItems.length} {recentItems.length === 1 ? "item" : "items"}</p>
             </div>
 
-            <div className="grid gap-x-16 gap-y-8 md:grid-cols-2">
-              {[leftColumnItems, rightColumnItems].map((column, columnIndex) => (
-                <div key={columnIndex} className="flex flex-col gap-4">
-                  {column.map((item, index) => (
-                    <div key={item.id} className="block">
-                      <motion.article
-                        initial={{ opacity: 0, y: 20 }}
-                        whileInView={{ opacity: 1, y: 0 }}
-                        viewport={{ once: true, amount: 0.25 }}
-                        transition={{
-                          duration: 0.45,
-                          delay: index * 0.06,
-                          ease: [0.22, 1, 0.36, 1],
-                        }}
-                        className="group relative grid cursor-pointer grid-cols-[96px_minmax(0,1fr)] gap-4 rounded-[6px] border border-transparent p-0 transition-colors hover:border-white/10 md:grid-cols-[104px_minmax(0,1fr)]"
-                      >
-                        <Link
-                          href={publicationPath(item)}
-                          aria-label={`Read ${item.title}`}
-                          className="absolute inset-0 z-10"
+            <div className="grid gap-x-16 gap-y-4 md:grid-cols-2">
+              {recentItems.map((item, index) => (
+                <div key={item.id} className="block">
+                  <motion.article
+                    initial={{ opacity: 0, y: 20 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true, amount: 0.25 }}
+                    transition={{
+                      duration: 0.45,
+                      delay: index * 0.06,
+                      ease: [0.22, 1, 0.36, 1],
+                    }}
+                    className="group relative grid cursor-pointer grid-cols-[96px_minmax(0,1fr)] gap-4 rounded-[6px] border border-transparent p-0 transition-colors hover:border-white/10 md:grid-cols-[104px_minmax(0,1fr)]"
+                  >
+                    <Link
+                      href={publicationPath(item)}
+                      onNavigate={rememberScroll}
+                      aria-label={`Read ${item.title}`}
+                      className="absolute inset-0 z-10"
+                    />
+                    <div className="self-start overflow-hidden rounded-[4px] bg-[#090909]">
+                      <div className="relative aspect-square w-full">
+                        <Image
+                          src={item.cover}
+                          alt={item.title}
+                          fill
+                          sizes="104px"
+                          className="object-cover transition-transform duration-500 group-hover:scale-[1.04]"
                         />
-                        <div className="self-start overflow-hidden rounded-[4px] bg-[#090909]">
-                          <div className="relative aspect-square w-full">
-                            <Image
-                              src={item.cover}
-                              alt={item.title}
-                              fill
-                              sizes="104px"
-                              className="object-cover transition-transform duration-500 group-hover:scale-[1.04]"
-                            />
-                          </div>
-                        </div>
-                        <div className="flex min-w-0 flex-col justify-center py-1">
-                          <h3 className="text-[18px] md:text-[20px] leading-[1.12] tracking-[-0.025em] text-foreground dark:text-white">
-                            {item.title}
-                          </h3>
-                          <div className="pt-2">
-                            <CardMetaLine item={item} />
-                          </div>
-                        </div>
-                      </motion.article>
+                      </div>
                     </div>
-                  ))}
+                    <div className="flex min-w-0 flex-col justify-center py-1">
+                      <h3 className="text-[18px] md:text-[20px] leading-[1.12] tracking-[-0.025em] text-foreground dark:text-white">
+                        {item.title}
+                      </h3>
+                      <div className="pt-2">
+                        <CardMetaLine item={item} />
+                      </div>
+                    </div>
+                  </motion.article>
                 </div>
               ))}
             </div>
@@ -436,14 +420,11 @@ export default function PublicationsPage() {
       {(filterOpen || sortOpen) && (
         <div
           className="fixed inset-0 z-30"
-          onClick={() => {
-            setFilterOpen(false);
-            setSortOpen(false);
-          }}
+          onClick={closePanel}
         />
       )}
 
-      <main className="flex-1 mx-auto w-full max-w-5xl px-2 md:px-4 lg:px-0 py-6 flex flex-col gap-6">
+      <main onClick={followCardLink} className="collection flex-1 mx-auto w-full max-w-5xl px-2 md:px-4 lg:px-0 py-6 flex flex-col gap-6">
         <section className="mt-4 space-y-2">
           <p className="text-xs uppercase tracking-[0.3em] text-[rgba(0,0,0,0.6)] dark:text-[rgba(255,255,255,0.8)]">Publications</p>
           <h1 className="text-[42px] leading-tight text-foreground md:text-[48px]">Papers &amp; Preprints</h1>
@@ -463,30 +444,27 @@ export default function PublicationsPage() {
           </div>
         </section>
 
-        <div className="relative z-40 flex flex-wrap items-center justify-between gap-3 text-sm">
+        <div ref={toolbarRef} className="relative z-40 flex flex-wrap items-center justify-between gap-3 text-sm">
           <p role="status" aria-live="polite" className="text-[rgba(0,0,0,0.6)] dark:text-[rgba(255,255,255,0.8)]">
-            Showing {sortedItems.length} publications
+            Showing {sortedItems.length} {sortedItems.length === 1 ? "publication" : "publications"}
           </p>
 
-          <div className="relative flex items-center gap-2 text-sm sm:gap-4">
+          <div className="relative flex flex-wrap items-center gap-2 text-sm sm:gap-4">
             <div className="relative flex items-center gap-1">
               <button
                 type="button"
                 aria-expanded={filterOpen}
                 className="inline-flex min-h-11 items-center gap-1 rounded-full px-3"
-                onClick={() => {
-                  setFilterOpen((prev) => !prev);
-                  setSortOpen(false);
-                }}
+                onClick={() => setPanel(filterOpen ? null : "filter")}
               >
                 <span
                   className={
-                    selectedTopics.length > 0 || selectedYears.length > 0 || filterOpen
+                    filterCount > 0 || filterOpen
                       ? "text-foreground dark:text-white"
                     : "text-[rgba(0,0,0,0.6)] dark:text-[rgba(255,255,255,0.8)]"
                   }
                 >
-                  Filter
+                  Filter{filterCount > 0 && ` (${filterCount})`}
                 </span>
                   {filterOpen ? (
                     <X size={16} className="text-foreground dark:text-white" />
@@ -494,7 +472,7 @@ export default function PublicationsPage() {
                     <Filter
                       size={16}
                       className={
-                        selectedTopics.length > 0 || selectedYears.length > 0
+                        filterCount > 0
                           ? "text-foreground dark:text-white"
                         : "text-[rgba(0,0,0,0.6)] dark:text-[rgba(255,255,255,0.8)]"
                       }
@@ -509,9 +487,7 @@ export default function PublicationsPage() {
                       type="button"
                       aria-label="Close filters"
                       className="inline-flex h-10 w-10 items-center justify-center rounded-full text-[rgba(0,0,0,0.6)] transition-colors hover:bg-[var(--accent-soft)] dark:text-[rgba(255,255,255,0.8)]"
-                      onClick={() => {
-                        setFilterOpen(false);
-                      }}
+                      onClick={closePanel}
                     >
                       ×
                     </button>
@@ -569,10 +545,7 @@ export default function PublicationsPage() {
                   className={`inline-flex min-h-11 items-center gap-1 rounded-full px-3 ${
                     sortOpen ? "text-foreground dark:text-white" : "text-[rgba(0,0,0,0.6)] dark:text-[rgba(255,255,255,0.8)]"
                   }`}
-                onClick={() => {
-                  setSortOpen((prev) => !prev);
-                  setFilterOpen(false);
-                }}
+                onClick={() => setPanel(sortOpen ? null : "sort")}
               >
                 <span>Sort</span>
                 {sortOpen ? <ChevronUp size={16} /> : <ChevronDown size={16} />}
@@ -635,9 +608,7 @@ export default function PublicationsPage() {
                   type="button"
                   aria-label="Close filters"
                   className="inline-flex h-10 w-10 items-center justify-center rounded-full text-[rgba(0,0,0,0.6)] transition-colors hover:bg-[var(--accent-soft)] dark:text-[rgba(255,255,255,0.8)]"
-                  onClick={() => {
-                    setFilterOpen(false);
-                  }}
+                  onClick={closePanel}
                 >
                   <X size={16} />
                 </button>
@@ -730,7 +701,7 @@ export default function PublicationsPage() {
         ) : viewMode === "list" ? (
           <section className="bg-transparent">
             {sortedItems.map((item) => (
-              <ListRow key={item.id} item={item} />
+              <ListRow rememberScroll={rememberScroll} key={item.id} item={item} />
             ))}
           </section>
         ) : (

@@ -1,7 +1,6 @@
 "use client";
 
 import Navbar from "@/components/Navbar";
-import Footer from "@/components/Footer";
 import Link from "next/link";
 import dynamic from "next/dynamic";
 import { Loader2 } from "lucide-react";
@@ -226,19 +225,19 @@ export default function Home() {
   });
 
   return (
-    <div className="flex flex-col min-h-screen font-sans font-medium">
+    <div className="flex flex-col min-h-[calc(100dvh-2*var(--page-padding-y))] font-sans font-medium">
       <script
         id="ld-homepage"
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: serializeJsonLd(homePageJsonLd) }}
       />
       <Navbar />
-      <main className="flex-1 w-full flex flex-col items-center justify-center text-center px-6 md:px-12 lg:px-16 pb-16 gap-10 md:gap-14">
+      <main className="flex-auto w-full flex flex-col items-center justify-center text-center px-6 md:px-12 lg:px-16 gap-10 md:gap-14">
         <section className="w-full max-w-3xl flex flex-col items-center gap-5 md:gap-6">
           <p className="text-[12px] tracking-[0.34em] uppercase text-[rgba(0,0,0,0.6)] dark:text-[rgba(255,255,255,0.6)]">
             KEVIN ZHENG · MACHINE LEARNING & DATA
           </p>
-          <h1 className="text-[clamp(40px,15vw,48px)] md:text-[64px] font-semibold text-foreground leading-tight lg:whitespace-nowrap">
+          <h1 className="text-[clamp(40px,15vw,48px)] md:text-[64px] font-semibold text-foreground leading-tight max-sm:w-[calc(100%+3rem)] lg:whitespace-nowrap [overflow-wrap:anywhere]">
             Trustworthy Machine Learning
           </h1>
           <p className="text-[17px] md:text-[17px] text-[rgba(0,0,0,0.6)] dark:text-[rgba(255,255,255,0.6)] max-w-2xl leading-relaxed">
@@ -419,7 +418,8 @@ export default function Home() {
           )}
         </section>
       </main>
-      <Footer className="mb-6" />
+      {/* Let empty footer space shrink before the page needs to scroll. */}
+      <div aria-hidden="true" className="flex-1 max-h-[136px]" />
     </div>
   );
 }
