@@ -15,7 +15,7 @@ const newsUpdatedAt = latestIsoDate([
 ]);
 const publicationsUpdatedAt = latestIsoDate([
   siteUpdatedAt,
-  ...publications.map((publication) => publication.date),
+  ...publications.map((publication) => publication.dateModified ?? publication.date),
 ]);
 
 export default function sitemap(): MetadataRoute.Sitemap {
@@ -54,7 +54,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   const publicationRoutes: MetadataRoute.Sitemap = publications.map((publication) => ({
     url: `${baseUrl}/publications/${publication.id}/`,
-    lastModified: publication.date,
+    lastModified: publication.dateModified ?? publication.date,
     changeFrequency: "monthly",
     priority: 0.7,
   }));

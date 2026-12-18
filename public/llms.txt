@@ -24,7 +24,7 @@
 
 ## Papers and Preprints
 
-- [Reading Too Much into Context: Passive Exposure Can Steer LLM Decisions](https://arxiv.org/abs/2609.33065): 2026 arXiv preprint by Yuxiang Zheng, Lin Tian, and Marian-Andrei Rizoiu on how external content can influence LLM decisions.
+- [Reading Too Much into Context: Passive Exposure Can Steer LLM Decisions](https://openreview.net/forum?id=LVlH4QhFVe) by Yuxiang Zheng, Lin Tian, and Marian-Andrei Rizoiu was accepted at ICLR 2027. The paper studies how external content can influence LLM decisions. [arXiv preprint](https://arxiv.org/abs/2609.33065).
 - [EchoAlign](https://arxiv.org/abs/2405.12969): Learning with noisy labels through generative instance modification and sample selection.
 
 ## Official Profiles

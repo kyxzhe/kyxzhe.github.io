@@ -1,6 +1,7 @@
 export type PublicationCategory = "Research" | "Publication" | "Safety" | "Milestone" | "Release";
 
 export type PublicationResourceType =
+  | "openreview"
   | "preprint"
   | "code"
   | "dataset"
@@ -18,6 +19,7 @@ export type Publication = {
   title: string;
   category: PublicationCategory;
   date: string; // ISO date
+  dateModified?: string;
   venue: string;
   summary: string;
   topics: string[];
@@ -35,22 +37,28 @@ export const publications: Publication[] = [
     title: 'Reading Too Much into Context: Passive Exposure Can Steer LLM Decisions',
     category: 'Research',
     date: '2026-09-27',
-    venue: 'arXiv preprint',
+    dateModified: '2026-12-18',
+    venue: 'ICLR 2027',
     summary:
       'Passive exposure to external content can shift LLM decisions even when it provides no reason to change them, including choices that violate user requirements or accept false claims.',
     topics: ['LLMs', 'Decision-Making', 'AI Safety'],
-    tags: ['Preprint'],
+    tags: ['ICLR 2027', 'Accepted'],
     cover: '/artwork/passive-exposure.webp',
     authors: ['Yuxiang Zheng', 'Lin Tian', 'Marian-Andrei Rizoiu'],
     resources: [
+      {
+        type: 'openreview',
+        label: 'OpenReview',
+        url: 'https://openreview.net/forum?id=LVlH4QhFVe',
+      },
       {
         type: 'preprint',
         label: 'arXiv · 2609.33065',
         url: 'https://arxiv.org/abs/2609.33065',
       },
     ],
-    link: 'https://arxiv.org/abs/2609.33065',
-    status: 'Preprint',
+    link: 'https://openreview.net/forum?id=LVlH4QhFVe',
+    status: 'Accepted',
   },
   {
     id: "echoalign",

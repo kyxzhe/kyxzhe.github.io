@@ -62,6 +62,7 @@ export async function generateMetadata({
       siteName: siteMetadata.siteName,
       locale: siteMetadata.ogLocale,
       publishedTime: publication.date,
+      modifiedTime: publication.dateModified,
       authors: publication.authors,
       images: [image],
     },
@@ -97,6 +98,7 @@ export default async function PublicationDetailPage({
     url: pageUrl,
     image: publication.cover,
     datePublished: publication.date,
+    dateModified: publication.dateModified,
     authors: publication.authors,
     keywords: [...publication.topics, ...publication.tags],
     type: "ScholarlyArticle",
@@ -147,7 +149,7 @@ export default async function PublicationDetailPage({
               <p className="text-[12px] uppercase tracking-[0.28em] text-[rgba(0,0,0,0.6)] dark:text-[rgba(255,255,255,0.6)]">
                 Venue
               </p>
-              <p>{publication.venue}</p>
+              <p>{publication.venue}{publication.status && ` · ${publication.status}`}</p>
             </div>
             <div className="flex flex-wrap gap-2 pt-2">
               {publication.topics.map((topic) => (

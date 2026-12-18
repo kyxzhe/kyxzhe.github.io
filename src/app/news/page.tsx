@@ -41,7 +41,7 @@ const collectionJsonLd = getCollectionPageJsonLd({
   title: "News & Updates | Kevin Zheng",
   description: pageDescription,
   url: pageUrl,
-  dateModified: "2026-09-30",
+  dateModified: "2026-12-18",
 });
 const itemListJsonLd = getItemListJsonLd({
   id: "news-list",

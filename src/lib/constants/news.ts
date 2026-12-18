@@ -26,6 +26,18 @@ export function formatNewsCategoryLabel(category: NewsCategory | "All" | string)
 
 export const newsItems: NewsItem[] = [
   {
+    id: 'iclr-2027-passive-exposure',
+    title: 'We\'re going to ICLR 2027! 🎉',
+    category: 'RESEARCH',
+    date: '2026-12-18',
+    summary:
+      'Excited to share that our paper Reading Too Much into Context: Passive Exposure Can Steer LLM Decisions has been accepted at ICLR 2027! Huge thanks to my co-authors Lin Tian and Marian-Andrei Rizoiu for making this happen. See you in San Francisco!',
+    topics: ['LLMs', 'Decision-Making', 'AI Safety', 'ICLR 2027'],
+    cover: '/artwork/passive-exposure.webp',
+    link: 'https://openreview.net/forum?id=LVlH4QhFVe',
+    linkLabel: 'View on OpenReview',
+  },
+  {
     id: 'preprint-passive-exposure',
     title: 'Preprint: Reading Too Much into Context',
     category: 'RESEARCH',

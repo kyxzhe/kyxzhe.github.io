@@ -49,7 +49,7 @@ const collectionJsonLd = getCollectionPageJsonLd({
   title: "Publications | Kevin Zheng",
   description: pageDescription,
   url: pageUrl,
-  dateModified: "2026-09-30",
+  dateModified: "2026-12-18",
 });
 const itemListJsonLd = getItemListJsonLd({
   id: "publication-list",
@@ -63,6 +63,7 @@ const itemListJsonLd = getItemListJsonLd({
       url: absoluteUrl(`/publications/${publication.id}/`),
       image: publication.cover,
       datePublished: publication.date,
+      dateModified: publication.dateModified,
       authors: publication.authors,
       keywords: [...publication.topics, ...publication.tags],
       type: "ScholarlyArticle",
