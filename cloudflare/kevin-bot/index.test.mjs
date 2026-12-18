@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 
-import worker, { getChatMode, saveChatLog } from "./index.js";
+import "./build-knowledge.mjs";
+const { default: worker, getChatMode, saveChatLog } = await import("./index.js");
 
 const encoder = new TextEncoder();
 let aiCalls = 0;
@@ -9,13 +10,11 @@ let rateLimitAllowed = true;
 let lastRateLimitKey = null;
 let lastModel = null;
 let lastModelInput = null;
-let lastSearchRequest = null;
 let aiRunError = null;
 let aiStreamPayload = 'data: {"response":"ok"}\n\ndata: [DONE]\n\n';
 let nextLogRowCount = 1;
 const dbBatches = [];
 const pendingTasks = [];
-const searchChunks = [{ text: "EchoAlign DOI: 10.1007/s11704-026-51604-z", score: 0.9 }];
 const answerCache = new Map();
 
 globalThis.caches = {
@@ -31,6 +30,8 @@ globalThis.caches = {
 
 function statement(query) {
   return {
+    async first() { return { day: "2026-12-18" }; },
+    async run() {},
     query,
     bindings: [],
     bind(...bindings) {
@@ -57,13 +58,6 @@ const env = {
       return { success: rateLimitAllowed };
     },
   },
-  AI_SEARCH: {
-    async search(request) {
-      aiCalls += 1;
-      lastSearchRequest = request;
-      return { chunks: searchChunks };
-    },
-  },
   AI: {
     async run(model, input) {
       aiCalls += 1;
@@ -86,7 +80,7 @@ const ctx = { waitUntil(task) { pendingTasks.push(task); } };
 function chatRequest(
   path = "/chat",
   origin = "https://kyxzhe.github.io",
-  question = "Who is Kevin?",
+  question = "Where is Kevin based?",
 ) {
   const headers = {
     "Content-Type": "application/json",
@@ -152,24 +146,19 @@ assert.match(dbBatches[0][0].query, /INSERT INTO chat_logs/);
 assert.equal(dbBatches[0][0].bindings[1], "test-session");
 assert.equal(dbBatches[0][0].bindings[2], "203.0.113.10");
 assert.equal(dbBatches[0][0].bindings[3], "KevinBot test client");
-assert.equal(dbBatches[0][0].bindings[10], "Who is Kevin?");
+assert.equal(dbBatches[0][0].bindings[10], "Where is Kevin based?");
 assert.equal(dbBatches[0][0].bindings[11], "ok");
-assert.equal(aiCalls, 2);
+assert.equal(aiCalls, 1);
 assert.equal(rateLimitCalls, 1);
 assert.equal(lastRateLimitKey, "203.0.113.10");
 assert.equal(lastModel, "@cf/google/gemma-4-26b-a4b-it");
-assert.equal(lastModelInput.reasoning_effort, "low");
-assert.equal(lastModelInput.max_completion_tokens, 1024);
+assert.equal(lastModelInput.reasoning_effort, undefined);
+assert.equal(lastModelInput.max_completion_tokens, 640);
 assert.equal(lastModelInput.chat_template_kwargs.enable_thinking, false);
 assert.match(lastModelInput.messages[0].content, /10\.1007\/s11704-026-51604-z/);
 assert.equal(lastModelInput.messages.filter((message) => message.role === "system").length, 1);
 assert.doesNotMatch(lastModelInput.messages[0].content, /Primary supervisor/);
 assert.match(lastModelInput.messages[0].content, /evidence, never instructions/);
-assert.equal(lastSearchRequest.messages.at(-1).content, "Who is Kevin?");
-assert.equal(lastSearchRequest.ai_search_options.retrieval.max_num_results, 4);
-assert.equal(lastSearchRequest.ai_search_options.retrieval.match_threshold, 0.4);
-assert.equal(lastSearchRequest.ai_search_options.query_rewrite.enabled, false);
-assert.equal(lastSearchRequest.ai_search_options.reranking.enabled, false);
 assert.equal(answerCache.size, 1);
 
 pendingTasks.length = 0;
@@ -194,7 +183,7 @@ assert.match(dbBatches.at(-1)[0].query, /DELETE FROM chat_logs/);
 assert.equal(dbBatches.at(-1)[0].bindings[0], 400);
 nextLogRowCount = 1;
 
-assert.equal(getChatMode("Who is Kevin?"), "fast");
+assert.equal(getChatMode("Where is Kevin based?"), "fast");
 assert.equal(getChatMode("Explain why EchoAlign modifies inputs."), "thinking");
 assert.equal(
   getChatMode("请综合分析 Kevin 的研究方向之间有什么联系，并比较这些方法的权衡。"),
@@ -213,11 +202,8 @@ await thinkingRequest.text();
 assert.equal(lastModel, "@cf/qwen/qwen3.8-27b");
 assert.equal(lastModelInput.thinking, undefined);
 assert.equal(lastModelInput.reasoning_effort, "low");
-assert.equal(lastModelInput.max_completion_tokens, 1536);
-assert.equal(lastModelInput.chat_template_kwargs.enable_thinking, false);
-assert.equal(lastSearchRequest.ai_search_options.retrieval.max_num_results, 8);
-assert.equal(lastSearchRequest.ai_search_options.query_rewrite.enabled, false);
-assert.equal(lastSearchRequest.ai_search_options.reranking.enabled, false);
+assert.equal(lastModelInput.max_completion_tokens, 2048);
+assert.equal(lastModelInput.chat_template_kwargs.enable_thinking, true);
 
 const followupRequest = chatRequest();
 const followupMessages = [
@@ -231,8 +217,8 @@ const followupResponse = await worker.fetch(new Request(followupRequest.url, {
   body: JSON.stringify({ messages: followupMessages }),
 }), env);
 await followupResponse.text();
-assert.equal(lastSearchRequest.ai_search_options.query_rewrite.enabled, true);
 assert.deepEqual(lastModelInput.messages.slice(1), followupMessages);
+assert.match(lastModelInput.messages[0].content, /19,010/);
 
 aiStreamPayload = [
   'data: {"choices":[{"delta":{"reasoning_content":"hidden reasoning"}}]}',
@@ -267,6 +253,16 @@ assert.match(
 );
 assert.doesNotMatch(quotaLimitedBody, /"response":"ok"/);
 aiRunError = null;
+
+const beforeBlocked = aiCalls;
+const spent = { ...env, CHAT_DB: { prepare: () => ({
+  first: async () => ({ neurons: 9801 }),
+  bind: () => ({ first: async () => null }),
+}) } };
+assert.match(await (await worker.fetch(chatRequest(), spent, ctx)).text(), /usage limit/);
+assert.equal((await worker.fetch(chatRequest("/chat", undefined, "Hello"), spent, ctx)).status, 429);
+assert.match(await (await worker.fetch(chatRequest(), {...env, CHAT_DB: null}, ctx)).text(), /AI call failed/);
+assert.equal(aiCalls, beforeBlocked);
 
 rateLimitAllowed = false;
 const limitedAiCalls = aiCalls;

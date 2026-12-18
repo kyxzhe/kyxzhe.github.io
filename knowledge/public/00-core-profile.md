@@ -2,7 +2,7 @@
 title: Kevin Zheng - core profile
 visibility: public
 status: current
-last_verified: 2026-07-13
+last_verified: 2026-12-18
 topics: [identity, biography, research, education, teaching]
 ---
 
@@ -32,3 +32,9 @@ This assistant represents Kevin's public professional profile; it is not the hum
 - LinkedIn: https://www.linkedin.com/in/kevin-zheng-873686274
 - Google Scholar: https://scholar.google.com/citations?user=aN71bBIAAAAJ&hl=en
 - ORCID: https://orcid.org/0009-0005-6494-8428
+
+## Two starting points for a conversation
+
+Kevin's first-author paper [Reading Too Much into Context](https://arxiv.org/abs/2609.33065) with Lin Tian and Marian-Andrei Rizoiu was accepted at ICLR 2027. It asks whether simply reading irrelevant material can sway an LLM's decision. [EchoAlign](https://doi.org/10.1007/s11704-026-51604-z) with Zhongyi Han and Yilong Yin appeared in Frontiers of Computer Science in 2026. A thread connecting them is deciding which signals a model should trust, during training for EchoAlign and at decision time for passive exposure.
+
+Kevin enjoys film photography, finding a good flat white in Sydney, and teaching as a way to spot gaps in his own understanding. He welcomes research collaborations, talks and teaching ideas. Public email: kevin.zheng@student.uts.edu.au

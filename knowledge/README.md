@@ -6,6 +6,6 @@ This directory is the source of truth for the public website assistant.
 - Each factual claim should be supported by Kevin's website, CV, publication, public profile, or direct confirmation.
 - New or conflicting information must be confirmed before replacing an established fact.
 - Private email, private documents, finances, identity documents, correspondence, and unpublished personal information do not belong here.
-- Cloudflare R2 and AI Search are deployment copies, not the canonical source.
+- Wrangler bundles current public notes locally. Keep personal records and unpublished drafts out of this directory.
 
-Last reviewed: 2026-07-13.
+Paper notes updated 2026-12-18. See individual verification dates.

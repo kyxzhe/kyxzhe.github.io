@@ -6,13 +6,6 @@
   "ai": {
     "binding": "AI"
   },
-  "ai_search": [
-    {
-      "binding": "AI_SEARCH",
-      "instance_name": "kevin-rag-index",
-      "remote": true
-    }
-  ],
   "d1_databases": [
     {
       "binding": "CHAT_DB",
@@ -29,5 +22,8 @@
         "period": 60
       }
     }
-  ]
+  ],
+  "build": {
+    "command": "node build-knowledge.mjs"
+  }
 }

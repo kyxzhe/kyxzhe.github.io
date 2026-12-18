@@ -53,3 +53,12 @@ Represent the work accurately and constructively from the authors' perspective. 
 - Distinguish research scope, implementation requirements, and future extensions from a claim that the method is invalid.
 - Do not volunteer a list of weaknesses or speculate about untested failure modes.
 - Do not invent experiments, guarantees, or claims that the paper does not support.
+
+## Technical reading guide
+
+The journal abstract also confirms the 30% noise / 99% selection result. The following implementation and table details refer specifically to [the 2024 preprint](https://arxiv.org/html/2405.12969v1).
+
+- Think of a blurry photo with an ambiguous subject. EchoMod uses the label to guide an edit while keeping outlines. In §5, ControlNet uses Canny edges and a short photo prompt naming the observed class, with 20 sampling steps. CIFAR-10 and CIFAR-10N use ResNet-18, CIFAR-100 uses ResNet-34. Three seeds.
+- In §4.2 compare original and edited image embeddings by cosine similarity (dot product divided by the product of their norms). Fig. 3 uses CLIP ViT-B/32. Clean pairs tend to change less. Above threshold τ keep the original, below it use the edit. Raising τ means fewer originals qualify. Similarity is a signal, never proof of correctness.
+- Table 4, CIFAR-10 at 30% instance-dependent noise: at 99% selection accuracy, 19,010 of 50,000 selected versus BLTM's 10,673 (about 1.78 times as many). This measures purity among selected originals, distinct from downstream classification. At 96% the counts are 26,524 versus 17,673.
+- Table 3 ablation, CIFAR-10 at 50% instance-dependent noise: cross-entropy baseline 49.20%, modification alone 44.98%, selection alone 65.77%, combined 77.81% test accuracy. With 45% pairflip the respective values are 51.49%, 42.77%, 79.46%, 87.42%. Training only on edits can shift the distribution. Selection alone limits available data. Combining them keeps useful originals and recovers examples that might otherwise be discarded. Generation requires preprocessing and results depend on the generator.
